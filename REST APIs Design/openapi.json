@@ -1,0 +1,2647 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Film Manager",
+        "description": "REST APIs for the interaction with the Film Manager service.",
+        "version": "1.1.0",
+        "termsOfService": "http://swagger.io/terms",
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        }
+    },
+    "externalDocs": {
+        "description": "Find out more about Swagger",
+        "url": "http://swagger.io"
+    },
+    "servers": [
+        { 
+            "description": "Development server",
+            "url": "http://localhost:3001/"
+        }
+    ],
+    "tags": [
+        {
+            "name": "api",
+            "description": "entry point of the REST interface"
+        },
+        {
+            "name": "Films",
+            "description": "operations to manage films"
+        },
+        {
+            "name": "Reviews",
+            "description": "operations to manage reviews"
+        },
+        {
+            "name": "Users",
+            "description": "operations to manage users"
+        }
+    ],
+    "paths": {
+        "/api": {
+            "get": {
+                "tags": ["api"],
+                "summary": "Retrieve the Film Manager",
+                "description":  "The Film Manager resource, representing the entry point of the REST interface, with ID filmId is retrieved.\n\n**Authentication**: _This operation does not require authentication_.",
+                "operationId": "getFilmManager",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FilmManager"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+        "/api/films/public": {
+            "get": {
+                "tags": ["Films"],
+                "summary": "Retrieve all public films",
+                "description": "The public films (i.e., the films that are visible for all the users of the service) are retrieved.\n\n**Authentication**: _This operation does not require authentication_.\n\n**Notes**: _A pagination mechanism is used to limit the size of messages._",
+                "operationId": "getPublicFilms",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "pageNo",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        },
+                        "description": "The ID of the requested page. If absent the first page is returned."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Films"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid page number"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Page not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/films/public/{filmId}": {
+            "get": {
+                "tags": ["Films"],
+                "summary": "Retrieve a single public film",
+                "description": "The public film with ID _filmId_ is retrieved.\n\n**Authentication**: _This operation does not require authentication_.",
+                "operationId": "getSinglePublicFilm",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        },
+                        "description": "The ID of the public film to retrieve."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Film"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film ID"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Film with ID 10 not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": ["Films"],
+                "summary": "Update a public film",
+                "description": "The public film with ID filmId is updated.\n\n**Authentication**: _This operation requires authentication._\n\n**Notes**: _This operation does not allow changing its visibility. This operation can be performed only by the owner._",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "updateSinglePublicFilm",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film to update",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated film object that needs to replace the old object",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Film"
+                            },
+                            "example": {
+                                "title": "Interstellar",
+                                "owner": 1,
+                                "private": false
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film data"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to update this film"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Film not found"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 409,
+                                    "name": "Conflict",
+                                    "message": "Conflict updating film"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["Films"],
+                "summary": "Delete a public film",
+                "description": "The public film with ID _filmId_ is deleted.\n\n**Authentication**: _This operation requires authentication_.\n\n**Notes**: _This operation can be performed only by the owner of the film_.",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "deleteSinglePublicFilm",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to delete this film"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Film not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/films/public/invited": {
+          "get": {
+            "tags": ["Films"],
+            "summary": "Retrieve all public films the user is invited to review",
+            "description": "The public films the logged-in user is invited to review are retrieved.\n\n**Authentication**: _This operation requires authentication_.\n\n**Notes**: _A pagination mechanism is used to limit the size of messages._",
+            "security": [{ "cookieAuth": [] }],
+            "operationId": "getInvitedFilms",
+            "parameters": [
+                {
+                    "in": "query",
+                    "name": "pageNo",
+                    "required": false,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 1
+                    },
+                    "description": "The id of the requested page (if absent, the first page is returned)"
+                }
+            ],
+            "responses": {
+                "200": {
+                    "description": "OK",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Films"
+                            },
+                            "example": {
+                                "$schema": "http://www.my-schema.com/films_schema.json",
+                                "totalPages": 1,
+                                "currentPage": 1,
+                                "totalItems": 2,
+                                "films": [
+                                    {
+                                        "$schema": "http://www.my-schema.com/film_schema.json",
+                                        "id": 2,
+                                        "title": "Interstellar",
+                                        "owner": 1,
+                                        "private": false,
+                                        "self": "http://localhost:3001/api/films/public/2"
+                                    },
+                                    {
+                                        "$schema": "http://www.my-schema.com/film_schema.json",
+                                        "id": 3,
+                                        "title": "The Matrix",
+                                        "owner": 2,
+                                        "private": false,
+                                        "self": "http://localhost:3001/api/films/public/3"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "400": {
+                    "description": "Bad Request",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Error"
+                            },
+                            "example": {
+                                "code": 400,
+                                "name": "Bad Request",
+                                "message": "Invalid page number"
+                            }
+                        }
+                    }
+                },
+                "404": {
+                    "description": "Not Found",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Error"
+                            },
+                            "example": {
+                                "code": 404,
+                                "name": "Not Found",
+                                "message": "Page not found"
+                            }
+                        }
+                    }
+                },
+                "401": {
+                    "description": "Unauthorized",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Error"
+                            },
+                            "example": {
+                                "code": 401,
+                                "name": "Unauthorized",
+                                "message": "You are not authenticated"
+                            }
+                        }
+                    }
+                },
+                "500": {
+                    "description": "Internal Server Error",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Error"
+                            }
+                        }
+                    }
+                }
+            }
+          }  
+        },
+        "/api/films/private": {
+            "get": {
+                "tags": ["Films"],
+                "summary": "Retrieve all private films of the logged-in user",
+                "description": "The private films of the logged-in user are retrieved are retrieved.\n\n**Authentication**: _This operation requires authentication_.\n\n**Notes**: _A pagination mechanism is used to limit the size of messages._",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "getPrivateFilms",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "pageNo",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        },
+                        "description": "The id of the requested page (if absent, the first page is returned)"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Films"
+                                },
+                                "example": {
+                                    "$schema": "http://www.my-schema.com/films_schema.json",
+                                    "totalPages": 2,
+                                    "currentPage": 0,
+                                    "totalItems": 3,
+                                    "films": [
+                                        {
+                                            "$schema": "http://www.my-schema.com/film_schema.json",
+                                            "id": 0,
+                                            "title": "Inception",
+                                            "owner": 0,
+                                            "private": false,
+                                            "self": "http://localhost:3001/api/films/private/0"
+                                        },
+                                        {
+                                            "$schema": "http://www.my-schema.com/film_schema.json",
+                                            "id": 1,
+                                            "title": "The Dark Knight",
+                                            "owner": 0,
+                                            "private": false,
+                                            "self": "http://localhost:3001/api/films/private/1"
+                                        }
+                                    ],
+                                    "next": "http://localhost:3001/api/films/private?pageNo=1"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid page number"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Page not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/films/private/{filmId}": {
+            "get": {
+                "tags": ["Films"],
+                "summary": "Retrieve a single private film",
+                "description": "The private film with ID _filmId_ is retrieved.\n\n**Authentication**: _This operation requires authentication_.",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "getSinglePrivateFilm",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        },
+                        "description": "The ID of the private film to retrieve."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Film"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film ID"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to access this film"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Film not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": ["Films"],
+                "summary": "Update a private film",
+                "description": "The private film with ID _filmId_ is updated with the new data provided in the request body.\n\n**Authentication**: _This operation requires authentication_.\n\n**Notes**: _This operation does not allow changing its visibility and can be performed only by the owner of the film_.",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "updateSinglePrivateFilm",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film to update",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated film object that needs to replace the old object",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Film"
+                            },
+                            "example": {
+                                "title": "Inception",
+                                "owner": 0,
+                                "private": true,
+                                "watchDate": "2023-10-01",
+                                "rating": 9,
+                                "favorite": true
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film data"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to update this film"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Film not found"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 409,
+                                    "name": "Conflict",
+                                    "message": "Conflict updating film"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["Films"],
+                "summary": "Delete a private film",
+                "description": "The private film with ID _filmId_ is deleted.\n\n**Authentication**: _This operation requires authentication_.\n\n**Notes**: _This operation can be performed only by the owner of the film_.",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "deleteSinglePrivateFilm",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film ID"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to delete this film"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Film not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/films": {
+            "post": {
+                "tags": ["Films"],
+                "summary": "Create a new film",
+                "description": "A new film is created in the Film Manager service.\n\n**Authentication**: _This operation requires authentication_.",
+                "operationId": "createFilm",
+                "security": [{ "cookieAuth": [] }],
+                "requestBody": {
+                    "description": "Representation of the film to be created (with no id because it is assigned by the service)",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Film"
+                            },
+                            "example": {
+                                "title": "Inception",
+                                "owner": 0,
+                                "private": false
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film data"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }                
+            }
+        },
+
+        "/api/films/public/{filmId}/reviews": {
+            "get": {
+                "tags": ["Reviews"],
+                "summary": "Retrieve all reviews for a public film",
+                "description": "The reviews for the public film with ID _filmId_ are retrieved.\n\n**Authentication**: _This operation requires authentication_.\n\n**Notes**: _A pagination mechanism is used to limit the size of messages. Only the owner of that film can call this endpoint_.",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "getFilmReviews",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        },
+                        "description": "The ID of the public film whose reviews are to be retrieved."
+                    },
+                    {
+                        "in": "query",
+                        "name": "pageNo",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        },
+                        "description": "The ID of the requested page. If absent the first page is returned."
+                    },
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": ["pending", "accepted", "canceled"]
+                        },
+                        "description": "The status of the reviews to retrieve"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Reviews"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid page number"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to access reviews for this film"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Page not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": ["Reviews"],
+                "summary": "Issue a film review to some users",
+                "description": "The film with ID _filmId_ is assigned to one or more users for review and the corresponding reviews are created. The users are specified in the review representations in the request body.\n\n**Authentication**: _This operation requires authentication_\n\n**Notes**: _This operation can only be performed by the owner._",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "issueFilmReview",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "the new film reviews, including the users to whom they are issued",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/Review"
+                                },
+                                "example": [
+                                    {
+                                        "filmId": 0,
+                                        "reviewerId": 1,
+                                        "completed": false,
+                                        "status": "pending",
+                                        "acceptExpiration": "2025-12-31T23:59:59.000Z"
+                                    },
+                                    {
+                                        "filmId": 0,
+                                        "reviewerId": 2,
+                                        "completed": false,
+                                        "status": "pending",
+                                        "acceptExpiration": "2026-12-31T23:59:59.000Z"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Review"
+                                    },
+                                    "example": [
+                                        {
+                                            "$schema": "http://www.my-schema.com/review_schema.json",
+                                            "filmId": 0,
+                                            "reviewerId": 1,
+                                            "completed": false,
+                                            "status": "pending",
+                                            "acceptExpiration": "2025-12-31T23:59:59.000Z",
+                                            "self": "http://localhost:3001/api/films/public/0/reviews/0"
+                                        },
+                                        {
+                                            "$schema": "http://www.my-schema.com/review_schema.json",
+                                            "filmId": 0,
+                                            "reviewerId": 2,
+                                            "completed": false,
+                                            "status": "pending",
+                                            "acceptExpiration": "2026-12-31T23:59:59.000Z",
+                                            "self": "http://localhost:3001/api/films/public/0/reviews/1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid review data"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to issue reviews for this film"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Film not found"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 409,
+                                    "name": "Conflict",
+                                    "message": "Conflict issuing reviews"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/films/public/{filmId}/reviews/{reviewerId}": {
+            "get": {
+                "tags": ["Reviews"],
+                "summary": "Retrieve a single review for a public film",
+                "description": "The review with ID _reviewId_ for the public film with ID _filmId_ is retrieved.\n\n**Authentication**: _This operation does not require authentication_.",
+                "operationId": "getSingleReview",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        },
+                        "description": "The ID of the public film whose review is to be retrieved."
+                    },
+                    {
+                        "name": "reviewerId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        },
+                        "description": "ID of the user to whom the review has been issued"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Review"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film ID"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Review not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["Reviews"],
+                "summary": "Delete a review invitation",
+                "description": "The review of the film with ID filmId and issued to the user with ID reviewerId is deleted.\n\n**Authentication**: _This operation requires authentication_.\n\n**Notes**: _This operation can only be performed by the owner, and only if the review has not yet been completed by the reviewer_.",
+                "security": [{ "cookieAuth": [] }],
+                "operationId": "deleteSingleReview",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film whose review invitation must be deleted",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "reviewerId",
+                        "in": "path",
+                        "description": "ID of the user to whom the review has been issued",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid film ID"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to delete this review"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Review not found"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 409,
+                                    "name": "Conflict",
+                                    "message": "Cannot delete a completed review"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": ["Reviews"],
+                "summary": "Complete a review",
+                "description": "The review of the film with ID _filmId_ and issued to the user with ID _reviewerId_ is completed.\n\n**Authentication**: _This operation requires authentication_\n\n**Notes**: _This operation only allows setting the \"completed\" property to the \"true\" value, and changing the values of the \"reviewDate\", \"rating\", and \"review\" properties. This operation can be performed only by the invited reviewer and only if that review has been accepted._",
+                "security": [{"cookieAuth": []}],
+                "operationId": "updateSingleReview",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film whose review must be completed",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "reviewerId",
+                        "in": "path",
+                        "description": "ID of the user to whom the review has been issued",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated Review object",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Review"
+                            },
+                            "example": {
+                                "filmId": 0,
+                                "reviewerId": 1,
+                                "completed": true,
+                                "status": "accepted",
+                                "acceptExpiration": "2023-10-22T00:00:00.000Z",
+                                "reviewDate": "2023-10-15",
+                                "rating": 8,
+                                "review": "Great movie with mind-bending plot twists!"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid review data"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to complete this review"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Review not found"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 409,
+                                    "name": "Conflict",
+                                    "message": "The review has not been accepted"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["Reviews"],
+                "summary": "Accept a review invitation",
+                "description": "The review invitation of the film with ID _filmId_ and issued to the user with ID _reviewerId_ is accepted.\n\n**Authentication**: _This operation requires authentication_\n\n**Notes**: _This operation only allows setting the \"pending\" property to the \"false\" value. This operation can be performed only by the invited reviewer._",
+                "security": [{"cookieAuth": []}],
+                "operationId": "acceptSingleReview",
+                "parameters": [
+                    {
+                        "name": "filmId",
+                        "in": "path",
+                        "description": "ID of the film whose review invitation must be accepted",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "reviewerId",
+                        "in": "path",
+                        "description": "ID of the user to whom the review has been issued",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "The updated Review object",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "description": "False to indicate that the review invitation has been accepted"
+                                    }
+                                },
+                                "required": ["status"]
+                            },
+                            "example": {
+                                "status": "accepted"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid data"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "message": "You do not have permission to accept this review"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "message": "Review not found"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 409,
+                                    "name": "Conflict",
+                                    "message": "The review has already been accepted"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/films/public/assignments": {
+            "post": {
+                "tags": ["Reviews"],
+                "summary": "Assign automatically review invitations for the unassigned public films owned by the authenticated user in a balanced manner",
+                "description": "The films owned by the authenticated user who performed the request and that are not assigned to any user for review, are automatically assigned to the users of the service in a balanced manner. The assignments are returned.\n\n**Authentication**: _This operation requires authentication_.",
+                "security": [{"cookieAuth": []}],
+                "operationId": "assignReviewBalanced",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "filmId": {
+                                                "type": "integer",
+                                                "minimum": 0
+                                            },
+                                            "reviewerId": {
+                                                "type": "integer",
+                                                "minimum": 0
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "message": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/{userId}/invitations/pending": {
+            "get": {
+                "tags": ["Reviews"],
+                "summary": "Retrieve invitations",
+                "description": "The review invitations issued to the user with ID _userId_ are retrieved.\n\n**Authentication**: _This operation requires authentication_.",
+                "operationId": "getInvitations",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        },
+                        "description": "ID of the user whose invitations are to be retrieved"
+                    },
+                    {
+                        "name": "pageNo",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        },
+                        "description": "The ID of the requested page. If absent the first page is returned."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Reviews"
+                                },
+                                "example": {
+                                    "totalPages": 1,
+                                    "currentPage": 1,
+                                    "totalItems": 2,
+                                    "reviews": [
+                                        {
+                                            "filmId": 0,
+                                            "reviewerId": 1,
+                                            "completed": false,
+                                            "status": "pending",
+                                            "acceptExpiration": "2025-12-31T23:59:59.000Z",
+                                            "self": "http://localhost:3001/api/films/public/0/reviews/0"
+                                        },
+                                        {
+                                            "filmId": 0,
+                                            "reviewerId": 2,
+                                            "completed": false,
+                                            "status": "pending",
+                                            "acceptExpiration": "2026-12-31T23:59:59.000Z",
+                                            "self": "http://localhost:3001/api/films/public/0/reviews/1"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "message": "Invalid user ID"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "description": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "description": "You do not have permission to access these invitations"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["Reviews"],
+                "summary": "Accept all pending review invitations for the authenticated user",
+                "description": "All the pending review invitations issued to the authenticated user who performed the request are accepted.\n\n**Authentication**: _This operation requires authentication_.",
+                "security": [{"cookieAuth": []}],
+                "operationId": "acceptAllInvitations",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "description": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 403,
+                                    "name": "Forbidden",
+                                    "description": "You do not have permission to accept these invitations"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+
+        "/api/users": {
+            "get": {
+                "tags": ["Users"],
+                "summary": "Get information about users",
+                "description": "The available information (passwords excluded) about all the users is retrieved.\n\n**Authentication**: _This operation requires authentication_",
+                "security": [{"cookieAuth": []}],
+                "operationId": "getUsers",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Users"
+                                },
+                                "example": [
+                                    {
+                                        "id": 0,
+                                        "name": "Mario Rossi",
+                                        "email": "mario.rossi@gmail.com",
+                                        "self": "http://localhost:3001/api/users/0"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "description": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/{userId}": {
+            "get": {
+                "tags": ["Users"],
+                "summary": "Get information about a user",
+                "description": "The available information (password excluded) about the user specified by userId is retrieved.\n\n**Authentication**: _This operation requires authentication._",
+                "security": [{"cookieAuth": []}],
+                "operationId": "getSingleUser",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 0
+                        },
+                        "description": "ID of the user whose informations are be retrieved"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                },
+                                "example": {
+                                    "id": 0,
+                                    "name": "Mario Rossi",
+                                    "email": "mario.rossi@gmail.com",
+                                    "self": "http://localhost:3001/api/users/0"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 400,
+                                    "name": "Bad Request",
+                                    "description": "Invalid user ID"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "description": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 404,
+                                    "name": "Not Found",
+                                    "description": "User not found"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/authenticator": {
+            "post": {
+                "tags": ["Users"],
+                "summary": "Authenticate a user",
+                "description": "The user who wants to log in sends the user data to the authenticator which performs the operation. If the request for the login of a new user comes from an already authenticated user, the previous user is first logged out.\n\n**Authentication**: _This operation does not require authentication_.",
+                "operationId": "authenticateUser",
+                "requestBody": {
+                    "description": "The data of the user who wants to perform log in. The data structure must contain email and password.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/User"
+                            },
+                            "example": {
+                                "email": "user.dsp@polito.it",
+                                "password": "mypassword"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "headers": {
+                            "Set-Cookie": {
+                                "schema": {
+                                    "type": "string",
+                                    "example": "token=abcde12345; Path=/; HttpOnly"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "description": "Invalid username and/or password"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/authenticator/current": {
+            "delete": {
+                "tags": ["Users"],
+                "summary": "Logs the current user out",
+                "description": "Invalidates the current user session. Removes the authentication cookie if present.\n\n**Authentication**: _This operation requires authentication._",
+                "security": [{"cookieAuth": []}],
+                "operationId": "logoutUser",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                },
+                                "example": {
+                                    "code": 401,
+                                    "name": "Unauthorized",
+                                    "description": "You are not authenticated"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "FilmManager": {
+                "description": "schema for the FilmManager data structure which is the api entry point",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "films": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the api/films endpoint",
+                        "example": "http://localhost:3001/api/films"
+                    },
+                    "privateFilms": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the api/films/private endpoint",
+                        "example": "http://localhost:3001/api/films/private"
+                    },
+                    "publicFilms": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the api/films/public endpoint",
+                        "example": "http://localhost:3001/api/films/public"
+                    },
+                    "invitedPublicFilms": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the api/films/public/invited endpoint",
+                        "example": "http://localhost:3001/api/films/public/invited"
+                    },
+                    "reviewAssignments": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the api/films/public/assignments endpoint",
+                        "example": "http://localhost:3001/api/films/public/assignments"
+                    },
+                    "users": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the api/users endpoint",
+                        "example": "http://localhost:3001/api/users"
+                    },
+                    "usersAuthenticator": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the api/users/authenticator endpoint",
+                        "example": "http://localhost:3001/api/users/authenticator"
+                    }
+                }
+            },
+            "User": {
+                "description": "schema for user data structure",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "$schema": {
+                        "type": "string",
+                        "description": "path to the JSON schema to use for the validation of the JSON data structure"
+                    },
+                    "id": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "unique identifier for the user"
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 30,
+                        "description": "username of the user"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "email address of the user"
+                    },
+                    "password": {
+                        "type": "string",
+                        "minLength": 6,
+                        "maxLength": 20,
+                        "description": "the password of the user"
+                    },
+                    "self": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access this user resource"
+                    }
+                },
+                "required": ["email"]
+            },
+            "Users": {
+                "description": "schema for a collection of user data structures",
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/User"
+                }
+            },
+            "Film": {
+                "description": "JSON schema for film data structure",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "$schema": {
+                        "type": "string",
+                        "description": "path to the JSON schema to use for the validation of the JSON file describing the film",
+                        "example": "http://www.my-schema.com/film_schema.json"
+                    },
+                    "id": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "unique identifier for the film data structure"
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40,
+                        "description": "textual title of the film",
+                        "example": "Inception"
+                    },
+                    "owner": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "unique identifier of the film data structure owner"
+                    },
+                    "private": {
+                        "type": "boolean",
+                        "description": "true only if the film data structure owner can have access to it, false otherwise"
+                    },
+                    "watchDate": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "the date when the film was watched by the owner"
+                    },
+                    "rating": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10,
+                        "description": "the rating the owner has given to the film"
+                    },
+                    "favorite": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "true if the film is among the favourite ones of the owner, false otherwise"
+                    },
+                    "self": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access this film resource",
+                        "example": "http://localhost:3001/api/films/0"
+                    }
+                },
+                "required": ["title", "owner", "private"]
+            },
+            "Films": {
+                "description": "schema for a collection of film data structures",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "$schema": {
+                        "type": "string",
+                        "description": "path to the JSON Schema to use for the validation of the JSON data structure describing the films"
+                    },
+                    "totalPages": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "total number of pages"
+                    },
+                    "currentPage": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "the page included in this object"
+                    },
+                    "totalItems": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "the total number of items in the current page"
+                    },
+                    "films": {
+                        "type": "array",
+                        "items": {
+                        "$ref": "#/components/schemas/Film"
+                        },
+                        "description": "the films of the current page"
+                    },
+                    "next": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the next page",
+                        "example": "http://localhost:3001/api/films/public?pageNo=2"
+                    }
+                },
+                "required": ["totalPages"]
+            },
+            "Review": {
+                "description": "JSON schema for review data structure",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "$schema": {
+                        "type": "string",
+                        "description": "path to the JSON Schema to use for the validation of the data structure",
+                        "example": "http://www.my-schema.com/review_schema.json"
+                    },
+                    "filmId": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "unique identifier of the film for which this review invitation has been issued"
+                    },
+                    "reviewerId": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "unique identifier of the user who has received the review invitation"
+                    },
+                    "completed": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "true if the review has been completed, false otherwise",
+                        "example": true
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": ["pending", "accepted", "canceled"],
+                        "example": "accepted",
+                        "description": "the status of the review invitation"
+                    },
+                    "acceptExpiration": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "the date and time by which the invited user must accept the review invitation",
+                        "example": "2025-12-31T23:59:59.000Z"
+                    },
+                    "reviewDate": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "the date when the review has been completed by the invited user"
+                    },
+                    "rating": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10,
+                        "description": "the rating the reviewer has given to the film"
+                    },
+                    "review": {
+                        "type": "string",
+                        "minLength": 5,
+                        "maxLength": 1000,
+                        "description": "a textual description of the review",
+                        "example": "An amazing movie with a mind-blowing plot!"
+                    },
+                    "self": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access this review resource",
+                        "example": "http://localhost:3001/api/films/public/0/reviews/0"
+                    }
+                },
+                "required": ["filmId", "reviewerId", "completed", "status", "acceptExpiration"]
+            },
+            "Reviews": {
+                "description": "schema for a collection of review data structures",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "$schema": {
+                        "type": "string",
+                        "description": "path to the JSON Schema to use for the validation of the JSON data structure describing the reviews"
+                    },
+                    "totalPages": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "total number of pages"
+                    },
+                    "currentPage": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "the page included in this object"
+                    },
+                    "totalItems": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "the total number of items in the current page"
+                    },
+                    "reviews": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Review"
+                        },
+                        "description": "the reviews of the current page"
+                    },
+                    "next": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "URI to access the next page",
+                        "example": "http://localhost:3001/api/films/public/0/reviews?pageNo=2"
+                    }
+                },
+                "required": ["totalPages"]
+            },
+            "Error": {
+                "description": "schema for http error messages",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "code": {
+                        "type": "integer",
+                        "example": 500
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Internal Server Error"
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "An unexpected error occurred on the server."
+                    }
+                },
+                "required": ["code", "name", "message"]
+            }
+        },
+        "securitySchemes": {
+            "cookieAuth": {
+                "description": "JWT to identify the authenticated user",
+                "type": "apiKey",
+                "in": "cookie",
+                "name": "connect.sid"
+            }
+        }
+    }
+}

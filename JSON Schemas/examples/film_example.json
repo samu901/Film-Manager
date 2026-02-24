@@ -1,0 +1,9 @@
+{
+    "$schema": "../schemas/film_schema.json",
+    "title": "Inception",
+    "owner": 1,
+    "private": true,
+    "watchDate": "2025-12-12",
+    "rating": 3,
+    "favorite": false
+}

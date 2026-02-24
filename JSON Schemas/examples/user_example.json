@@ -1,0 +1,7 @@
+{
+    "$schema": "../schemas/user_schema.json",
+    "id": 1,
+    "name": "john_doe",
+    "email": "john.doe@gmail.com",
+    "password": "securePass123"
+}

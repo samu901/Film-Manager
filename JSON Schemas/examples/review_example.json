@@ -1,0 +1,8 @@
+{
+    "$schema": "../schemas/review_schema.json",
+    "filmId": 1,
+    "reviewerId": 2,
+    "completed": false,
+    "status": "accepted",
+    "acceptExpiration": "2026-12-31T23:59:59Z"
+}

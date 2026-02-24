@@ -1,0 +1,11 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "http://www.my-schema.com/reviews_schema.json",
+    "title": "Reviews",
+    "description": "JSON schema for array of reviews data structure",
+    "type": "array",
+    "items": {
+        "$ref": "review_schema.json"
+    },
+    "minItems": 1
+}

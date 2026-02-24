@@ -1,0 +1,603 @@
+{
+	"info": {
+		"_postman_id": "163a7df2-8064-42e0-8d22-533797e35954",
+		"name": "DSP exam",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44812978",
+		"_collection_link": "https://samuelescapellato.postman.co/workspace/Samuele-Scapellato's-Workspace~2d271028-f176-4708-824d-9b50bd5093ec/collection/44812978-163a7df2-8064-42e0-8d22-533797e35954?action=share&source=collection_link&creator=44812978"
+	},
+	"item": [
+		{
+			"name": "Film",
+			"item": [
+				{
+					"name": "Public Films",
+					"item": [
+						{
+							"name": "Get public films",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/films/public?pageNo=3",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"public"
+									],
+									"query": [
+										{
+											"key": "pageNo",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get a public film",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/films/public/{{filmId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"public",
+										"{{filmId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update a public film",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Heaven's Feel\",\r\n    \"owner\": 2,\r\n    \"private\": false\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/films/public/{{filmId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"public",
+										"{{filmId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete a public film",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Heaven's Feel\",\r\n    \"owner\": 2,\r\n    \"private\": false\r\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/films/public/{{filmId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"public",
+										"{{filmId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get films invited to review",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/films/public/invited?pageNo=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"public",
+										"invited"
+									],
+									"query": [
+										{
+											"key": "pageNo",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Private Films",
+					"item": [
+						{
+							"name": "Get private films",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/films/private?pageNo=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"private"
+									],
+									"query": [
+										{
+											"key": "pageNo",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get a private film",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/films/private/{{filmId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"private",
+										"{{filmId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update a private film",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"I am not a legend\",\r\n    \"owner\": 2,\r\n    \"private\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/films/private/{{filmId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"private",
+										"{{filmId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete a private film",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"I am not a legend\",\r\n    \"owner\": 2,\r\n    \"private\": true\r\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/films/private/{{filmId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"films",
+										"private",
+										"{{filmId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Create a film",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n   \"title\": \"Buen Camino\",\r\n   \"private\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Review",
+			"item": [
+				{
+					"name": "Get reviews of a public film",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/public/{{filmId}}/reviews?pageNo=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films",
+								"public",
+								"{{filmId}}",
+								"reviews"
+							],
+							"query": [
+								{
+									"key": "pageNo",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get a review",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/public/{{filmId}}/reviews/{{reviewerId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films",
+								"public",
+								"{{filmId}}",
+								"reviews",
+								"{{reviewerId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Issue reviews for a film",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n        \"filmId\": 13,\r\n        \"reviewerId\": 2,\r\n        \"completed\": false,\r\n        \"status\": \"pending\",\r\n        \"acceptExpiration\": \"2026-01-20T13:07:00.000Z\"\r\n    }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films/public/{{filmId}}/reviews",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films",
+								"public",
+								"{{filmId}}",
+								"reviews"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete a review invitation",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films/public/{{filmId}}/reviews/{{reviewerId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films",
+								"public",
+								"{{filmId}}",
+								"reviews",
+								"{{reviewerId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Complete a review",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"filmId\": 13,\r\n    \"reviewerId\": 2,\r\n    \"completed\": true,\r\n    \"status\": \"accepted\",\r\n    \"acceptExpiration\": \"2025-12-31T15:31:00.000Z\",\r\n    \"reviewDate\": \"2025-12-31\",\r\n    \"rating\": 10,\r\n    \"review\": \"It is a funny film\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films/public/{{filmId}}/reviews/{{reviewerId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films",
+								"public",
+								"{{filmId}}",
+								"reviews",
+								"{{reviewerId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Assign reviews balanced",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/films/public/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films",
+								"public",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Accept a review invitation",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\": \"accepted\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/films/public/{{filmId}}/reviews/{{reviewerId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"films",
+								"public",
+								"{{filmId}}",
+								"reviews",
+								"{{reviewerId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get pending user invitations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/users/{{userId}}/invitations/pending?pageNo=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"{{userId}}",
+								"invitations",
+								"pending"
+							],
+							"query": [
+								{
+									"key": "pageNo",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Accept all pending invitations",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/users/{{userId}}/invitations/pending",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"{{userId}}",
+								"invitations",
+								"pending"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"karen.makise@polito.it\",\r\n    \"password\": \"fg204v213\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/authenticator",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"authenticator"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/users/authenticator/current",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"authenticator",
+								"current"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get a user",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/users/{{userId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FilmManager API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}",
+					"host": [
+						"{{baseUrl}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
